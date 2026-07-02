@@ -1,0 +1,352 @@
+{
+  "name": "Unblur Text Reveal",
+  "slug": "unblur-text-reveal",
+  "version": 1,
+  "description": "A paragraph that resolves word-by-word as the viewer scrolls, with a choice of six animation styles — blur, slide-up, scale, rotate, wave, or glow — and a colour transition from an initial muted hue to the final readable colour.",
+  "dependencies": [],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "scroll-reveal",
+    "typography",
+    "blur",
+    "slide",
+    "scale",
+    "rotate",
+    "wave",
+    "glow"
+  ],
+  "category": "Typography",
+  "featured": true,
+  "dateCreated": 1780617600000,
+  "poster": "/images/heroes/unblur-text-reveal.png",
+  "install": {
+    "package": "@crazygl/hero-unblur-text-reveal"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1200,
+    "managedHeight": true,
+    "defaultHeight": 720,
+    "styleInheritance": "none",
+    "usesCanvas": false,
+    "usesWebGL": false,
+    "usesThree": false,
+    "pointerTracking": false,
+    "resizeTracking": true,
+    "scrollTracking": true,
+    "supportsImages": false,
+    "supportsTransparency": true,
+    "interactive": false,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "scroll",
+      "none"
+    ],
+    "interactivity": "scroll",
+    "scrollEffect": true
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "text",
+            "label": "Text",
+            "type": "textarea",
+            "default": "We believe the best Digital PR isn't transactional;\nit's relational.",
+            "description": "Paragraph copy. Press Enter for hard line breaks."
+          },
+          {
+            "id": "ctaLabel",
+            "label": "CTA label",
+            "type": "text",
+            "default": "",
+            "description": "Optional CTA. Empty hides it."
+          },
+          {
+            "id": "onCTAClick",
+            "label": "On CTA click",
+            "type": "text",
+            "default": "",
+            "description": "URL to navigate to when clicked. From code you can also pass a function — same prop name, type-detected at runtime."
+          }
+        ]
+      },
+      {
+        "label": "Reveal",
+        "fields": [
+          {
+            "id": "animationStyle",
+            "label": "Animation style",
+            "type": "select",
+            "default": "blur",
+            "options": [
+              {
+                "label": "Blur",
+                "value": "blur"
+              },
+              {
+                "label": "Slide up",
+                "value": "slideUp"
+              },
+              {
+                "label": "Scale",
+                "value": "scale"
+              },
+              {
+                "label": "Rotate",
+                "value": "rotate"
+              },
+              {
+                "label": "Wave",
+                "value": "wave"
+              },
+              {
+                "label": "Glow",
+                "value": "glow"
+              }
+            ],
+            "description": "How each word transitions from initial to revealed state."
+          },
+          {
+            "id": "direction",
+            "label": "Direction",
+            "type": "select",
+            "default": "forward",
+            "options": [
+              {
+                "label": "Forward (first word to last)",
+                "value": "forward"
+              },
+              {
+                "label": "Reverse (last word first)",
+                "value": "reverse"
+              }
+            ]
+          },
+          {
+            "id": "blurAmount",
+            "label": "Blur amount",
+            "type": "slider",
+            "default": 10,
+            "min": 0,
+            "max": 24,
+            "step": 1,
+            "unit": "px",
+            "description": "Initial blur magnitude. Only used by Blur and Wave styles.",
+            "showWhen": {
+              "animationStyle": "blur"
+            }
+          },
+          {
+            "id": "speedPreset",
+            "label": "Speed",
+            "type": "select",
+            "default": "natural",
+            "options": [
+              {
+                "label": "Slow",
+                "value": "slow"
+              },
+              {
+                "label": "Natural",
+                "value": "natural"
+              },
+              {
+                "label": "Fast",
+                "value": "fast"
+              }
+            ]
+          },
+          {
+            "id": "fadeDelay",
+            "label": "Per-word delay",
+            "type": "slider",
+            "default": 0.04,
+            "min": 0,
+            "max": 0.3,
+            "step": 0.005,
+            "unit": "s"
+          },
+          {
+            "id": "scrollStart",
+            "label": "Scroll start (%)",
+            "type": "slider",
+            "default": 5,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%",
+            "description": "Scroll progress at which the reveal starts. 0% = element just entering viewport.",
+            "showWhen": {
+              "interactivity": "scroll"
+            }
+          },
+          {
+            "id": "scrollEnd",
+            "label": "Scroll end (%)",
+            "type": "slider",
+            "default": 70,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%",
+            "description": "Scroll progress at which the reveal completes.",
+            "showWhen": {
+              "interactivity": "scroll"
+            }
+          },
+          {
+            "id": "autoplaySeconds",
+            "label": "Auto-play duration",
+            "type": "slider",
+            "default": 5,
+            "min": 1,
+            "max": 20,
+            "step": 0.5,
+            "unit": "s",
+            "showWhen": {
+              "interactivity": "none"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Colours",
+        "fields": [
+          {
+            "id": "initialColor",
+            "label": "Initial colour",
+            "type": "color",
+            "default": "#999999",
+            "description": "Word colour before reveal."
+          },
+          {
+            "id": "revealedColor",
+            "label": "Revealed colour",
+            "type": "color",
+            "default": "#ffffff",
+            "description": "Word colour after reveal."
+          },
+          {
+            "id": "glowColor",
+            "label": "Glow colour",
+            "type": "color",
+            "default": "#5c9fff",
+            "description": "Halo colour for the Glow style.",
+            "showWhen": {
+              "animationStyle": "glow"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Typography",
+        "fields": [
+          {
+            "id": "textAlign",
+            "label": "Alignment",
+            "type": "select",
+            "default": "center",
+            "options": [
+              {
+                "label": "Left",
+                "value": "left"
+              },
+              {
+                "label": "Center",
+                "value": "center"
+              },
+              {
+                "label": "Right",
+                "value": "right"
+              }
+            ]
+          },
+          {
+            "id": "fontSize",
+            "label": "Font size",
+            "type": "slider",
+            "default": 64,
+            "min": 18,
+            "max": 160,
+            "step": 1,
+            "unit": "px"
+          },
+          {
+            "id": "lineHeight",
+            "label": "Line height",
+            "type": "slider",
+            "default": 1.2,
+            "min": 1,
+            "max": 1.8,
+            "step": 0.02
+          },
+          {
+            "id": "letterSpacing",
+            "label": "Letter spacing",
+            "type": "slider",
+            "default": -0.01,
+            "min": -0.05,
+            "max": 0.2,
+            "step": 0.005,
+            "unit": "em"
+          },
+          {
+            "id": "maxWidth",
+            "label": "Max width",
+            "type": "slider",
+            "default": 900,
+            "min": 320,
+            "max": 1400,
+            "step": 10,
+            "unit": "px"
+          },
+          {
+            "id": "headingFontFamily",
+            "label": "Heading font",
+            "type": "font",
+            "default": "Inter"
+          },
+          {
+            "id": "headingFontWeight",
+            "label": "Heading weight",
+            "type": "slider",
+            "default": 600,
+            "min": 100,
+            "max": 900,
+            "step": 100
+          }
+        ]
+      },
+      {
+        "label": "Backdrop",
+        "fields": [
+          {
+            "id": "transparentBackground",
+            "label": "Transparent background",
+            "type": "toggle",
+            "default": false
+          },
+          {
+            "id": "bgColor",
+            "label": "Background colour",
+            "type": "color",
+            "default": "#0b0c14"
+          },
+          {
+            "id": "vignetteStrength",
+            "label": "Vignette",
+            "type": "slider",
+            "default": 0.3,
+            "min": 0,
+            "max": 1,
+            "step": 0.02
+          }
+        ]
+      }
+    ]
+  }
+}
